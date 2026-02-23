@@ -1,0 +1,276 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MANUEL A. ROJAS R. | Especialista Mecanico & Coach Deportivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CONFIGURACIÓN DE COLORES --- */
+        :root {
+            --negro-carbon: #121212;
+            --gris-acero: #2C3E50;
+            --gris-claro: #ECF0F1;
+            --naranja-industrial: #FF9900;
+            --blanco: #FFFFFF;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--negro-carbon);
+            color: var(--gris-claro);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- NAVBAR --- */
+        header { background-color: rgba(18, 18, 18, 0.95); border-bottom: 3px solid var(--naranja-industrial); padding: 10px 50px; position: fixed; width: 100%; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; }
+        .brand-container { display: flex; align-items: center; gap: 15px; }
+        .logo-main { height: 60px; width: auto; }
+        .brand-text { font-size: 1.2rem; color: var(--blanco); font-weight: 900; line-height: 1.1; }
+        .brand-text span { color: var(--naranja-industrial); display: block; font-size: 0.7rem; letter-spacing: 2px;}
+        nav ul { display: flex; list-style: none; gap: 15px; }
+        nav a { font-size: 0.8rem; font-weight: 700; color: #ccc; }
+        nav a:hover { color: var(--naranja-industrial); }
+
+        /* --- HERO --- */
+        .hero { height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle, #1f2d3d 0%, #000000 100%); padding: 20px; margin-top: 70px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px auto; color: #aaa; }
+        .btn { padding: 12px 30px; font-weight: 800; text-transform: uppercase; border-radius: 4px; display: inline-block; margin: 10px; cursor: pointer; }
+        .btn-primary { background-color: var(--naranja-industrial); color: #000; }
+        .btn-primary:hover { background-color: #e68a00; }
+        .btn-outline { border: 2px solid var(--blanco); color: var(--blanco); }
+        .btn-outline:hover { background-color: var(--blanco); color: #000; }
+
+        /* --- ALIANZAS --- */
+        .logos-bar { background-color: #000; padding: 25px 0; text-align: center; border-bottom: 1px solid #333; }
+        .logos-bar h3 { font-size: 0.7rem; color: #555; margin-bottom: 20px; letter-spacing: 2px; }
+        .logo-partner { height: 40px; margin: 0 25px; filter: grayscale(100%); opacity: 0.5; transition: all 0.3s; }
+        .logo-partner:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        /* --- BANNER PENSAMIENTOS (NUEVO) --- */
+        .quote-banner {
+            background-color: var(--naranja-industrial);
+            color: var(--negro-carbon);
+            padding: 30px 15px;
+            text-align: center;
+        }
+        .quote-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto 15px auto;
+            line-height: 1.4;
+        }
+        .quote-author { font-size: 0.9rem; font-weight: 900; letter-spacing: 1px; }
+
+        /* --- BIOGRAFÍA --- */
+        .bio-section { padding: 80px 10%; background-color: #151515; display: flex; align-items: center; gap: 50px; border-bottom: 1px solid #333; }
+        .bio-img { width: 300px; height: 300px; object-fit: cover; border-radius: 50%; border: 5px solid var(--naranja-industrial); box-shadow: 0 0 20px rgba(255, 153, 0, 0.2); }
+        .bio-text { flex: 1; }
+        .bio-text h2 { font-size: 2rem; margin-bottom: 10px; color: white; }
+        .bio-text h3 { font-size: 1rem; color: var(--naranja-industrial); margin-bottom: 20px; font-weight: 400; }
+        .bio-text p { color: #aaa; margin-bottom: 20px; font-size: 0.95rem; }
+
+        /* --- LIBRERÍA --- */
+        .libreria { background-color: var(--gris-acero); display: flex; flex-wrap: wrap; padding: 60px 10%; gap: 40px; align-items: center; }
+        .book-img { flex: 1; max-width: 300px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-radius: 5px; transform: rotate(-2deg); transition: transform 0.3s; }
+        .book-img:hover { transform: rotate(0deg) scale(1.02); }
+        .book-info { flex: 1.5; }
+        .book-info h2 { font-size: 2.2rem; margin-bottom: 15px; color: white; }
+
+        /* --- SERVICIOS & RECURSOS --- */
+        .section { padding: 60px 10%; }
+        .grid-header { text-align: center; margin-bottom: 40px; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card-img { width: 100%; height: 200px; object-fit: cover; border-radius: 5px; margin-bottom: 15px; border: 1px solid #333; }
+        .card { background-color: #1a1a1a; padding: 30px; border-top: 3px solid transparent; transition: 0.3s; }
+        .card:hover { border-top: 3px solid var(--naranja-industrial); transform: translateY(-5px); }
+        .card h3 { margin-bottom: 15px; color: white; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .card ul { padding-left: 20px; margin-bottom: 20px; color: #999; font-size: 0.9rem; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #050505; padding: 40px; text-align: center; font-size: 0.8rem; color: #444; border-top: 1px solid #222; }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px; }
+            nav ul { gap: 15px; margin-top: 10px; }
+            .bio-section { flex-direction: column; text-align: center; }
+            .bio-img { width: 200px; height: 200px; margin: 0 auto; }
+            .libreria { flex-direction: column; text-align: center; }
+            .book-img { margin: 0 auto; }
+            .quote-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-container">
+            <img src="logo-especialista.png" alt="Logo" class="logo-main">
+            <div class="brand-text">MANUEL A. ROJAS R.<span>ESPECIALISTA MECANICO & COACH DEPORTIVO</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#bio">BIO</a></li>
+                <li><a href="#libreria">LIBROS</a></li>
+                <li><a href="#servicios">SERVICIO</a></li>
+                <li><a href="#descargas">RECURSO</a></li>
+                <li><a href="#suministros">SUMINISTRO</a></li>
+                <li><a href="#contacto">ENLACE</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h4>INGENIERÍA APLICADA AL ALTO RENDIMIENTO</h4>
+            <h1>MENTALIDAD DE <span style="color:var(--naranja-industrial)">ACERO</span></h1>
+            <p>25 años Construyendo y reparando máquinas. 15 años construyendo atletas con Mentalidad de Acero.</p>
+            <a href="#bio" class="btn btn-primary">CONOCE AL EXPERTO</a>
+        </div>
+    </section>
+
+    <div class="logos-bar">
+        <h4>ALIANZAS ESTRATÉGICAS</h4>
+        <img src="logo-scia.png" alt="Grupo Scia" class="logo-partner">
+        <img src="logo-daness.png" alt="Danessfitness" class="logo-partner">
+        <img src="logo-amazon.png" alt="Amazon" class="logo-partner">
+    </div>
+
+    <div class="quote-banner">
+        <p id="frase-dinamica" class="quote-text">"Cargando sistema..."</p>
+        <p class="quote-author">— ING. MANUEL ROJAS</p>
+    </div>
+
+    <section id="bio" class="bio-section">
+        <img src="foto-manuel.jpg" alt="Ingeniero Manuel Rojas" class="bio-img">
+        <div class="bio-text">
+            <h2>MANUEL ROJAS</h2>
+            <h3>ESPECIALISTA MECÁNICO & COACH DEPORTIVO</h3>
+            <p>Soy Ingeniero Mecánico Industrial con 25 años de trayectoria liderando proyectos técnicos y mantenimiento de maquinaria crítica. Mi pasión por la precisión no se detiene en la fábrica.</p>
+            <p>Como Coach Deportivo con 15 años de experiencia y creador de la metodología <strong>"Mentalidad de Acero"</strong>, aplico las leyes de la física y la biomecánica al cuerpo humano. Mi misión es simple: optimizar tu rendimiento, ya sea en una planta industrial o bajo una barra olímpica.</p>
+            <a href="dossier.pdf" target="_blank" class="btn btn-outline" style="border-color:var(--naranja-industrial); color:var(--naranja-industrial);">📄 DESCARGAR DOSSIER / CV</a>
+        </div>
+    </section>
+
+    <section id="libreria" class="libreria">
+        <img src="portada-libro.jpg" alt="Fundamentos de Acero" class="book-img">
+        <div class="book-info">
+            <h3>NUEVO LANZAMIENTO</h3>
+            <h2>FUNDAMENTOS DE ACERO</h2>
+            <p style="color:#ccc; margin-bottom:20px;">La guía definitiva de la sentadilla. Ingeniería mecánica aplicada para prevenir lesiones.</p>
+            <a href="https://a.co/d/00qLRLMR" target="_blank" class="btn btn-primary">COMPRAR EN AMAZON (E'BOOK)</a>
+            <a href="https://a.co/d/0c52Uz7P" target="_blank" class="btn btn-primary">COMPRAR EN AMAZON (IMPRESO)</a>
+        </div>
+    </section>
+
+    <section id="servicios" class="section">
+        <div class="grid-header">
+            <h2>SERVICIOS PROFESIONALES</h2>
+            <div style="width:60px; height:4px; background:var(--naranja-industrial); margin:15px auto;"></div>
+        </div>
+        <div class="grid-container">
+            <div class="card">
+                <img src="foto-ingenieria.jpg" alt="Ingeniería Industrial" class="card-img">
+                <h3 style="color:#3498DB;">⚙️ INGENIERÍA</h3>
+                <ul>
+                    <li>Gestión de Proyectos Industriales</li>
+                    <li>Mantenimiento Industrial</li>
+                    <li>Mantto. Equipos Especiales y Laboratorio</li>
+                    <li>Mejora de Procesos</li>
+                    <li>Implementacion de TPM</li>
+                    <li>IPC de maquinas y Piezas</li>
+                    <li>Fabricacion Comercial y de Centros de Entrenamientos</li>
+                </ul>
+                <a href="https://wa.me/584144313905?text=Solicito%20presupuesto%20Ingenieria" style="color:#3498DB;">PEDIR COTIZACIÓN &rarr;</a>
+            </div>
+            <div class="card">
+                <img src="foto-fitness.jpg" alt="Coaching Fitness" class="card-img">
+                <h3 style="color:#E74C3C;">🏋️COACH Y FITNESS </h3>
+                <ul>
+                    <li>Entrenamiento Personalizado</li>
+                    <li>Coach Integral y Mentalidad de Acero</li>
+                    <li>Nutricion deportiva</li>
+                    <li>Apoyo en PRL (INCRET)</li>
+                    <li>Entrenamiento Hibrido</li>
+                    <li>Biomecánica Aplicada</li>
+                </ul>
+                <a href="https://wa.me/584144313905?text=Solicito%20info%20Coaching" style="color:#E74C3C;">AGENDAR CITA &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="descargas" class="section" style="background-color: #111; border-top: 1px solid #333;">
+        <div class="grid-header">
+            <h2>RECURSOS ESTRATÉGICOS</h2>
+            <div style="width:60px; height:4px; background:var(--naranja-industrial); margin:15px auto;"></div>
+            <p style="color:#777;">Herramientas, guías y formatos técnicos de descarga gratuita para optimizar tu rendimiento.</p>
+        </div>
+        <div class="grid-container">
+            <div class="card" style="border-left: 3px solid #3498DB;">
+                <h3 style="color:white; font-size:1.2rem;">📝 Checklist Mantenimiento</h3>
+                <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">Formato PDF para inspección rápida y control de maquinaria industrial.</p>
+                <a href="https://wa.me/584144313905?text=Hola%20Ingeniero,%20quiero%20el%20Checklist%20de%20Mantenimiento%20gratis" class="btn btn-outline" style="font-size:0.8rem; padding: 10px 15px;">SOLICITAR AL WHATSAPP</a>
+            </div>
+            <div class="card" style="border-left: 3px solid #E74C3C;">
+                <h3 style="color:white; font-size:1.2rem;">🏋️ Guía de Sentadilla</h3>
+                <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">Infografía con los 3 errores biomecánicos más comunes que frenan tu progreso.</p>
+                <a href="https://wa.me/584144313905?text=Hola%20Coach,%20quiero%20la%20infografia%20de%20Sentadilla" class="btn btn-outline" style="font-size:0.8rem; padding: 10px 15px;">SOLICITAR AL WHATSAPP</a>
+            </div>
+            <div class="card" style="border-left: 3px solid var(--naranja-industrial);">
+                <h3 style="color:white; font-size:1.2rem;">📊 Formato Encuesta</h3>
+                <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">Plantilla base estratégica para evaluación de nuevos proyectos y clientes.</p>
+                <a href="https://wa.me/584144313905?text=Hola,%20me%20interesa%20el%20formato%20de%20encuesta%20gratis" class="btn btn-outline" style="font-size:0.8rem; padding: 10px 15px;">SOLICITAR AL WHATSAPP</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="suministros" class="section" style="background-color:#1a1a1a;">
+        <div class="grid-header">
+            <h2>SUMINISTROS</h2>
+        </div>
+        <div class="grid-container">
+            <div class="card" style="text-align:center;">
+                <img src="foto-suministros.jpg" alt="Repuestos y Suministros" class="card-img">
+                <h4>REPUESTOS & EQUIPOS</h4>
+                <p style="font-size:0.8rem; color:#666; margin:10px 0;">Soluciones para la industria - laboratorios Centros de Entranemientos.</p>
+                <a href="https://wa.me/584144313905?text=Busco%20Repuestos" class="btn btn-outline" style="font-size:0.8rem;">CONSULTAR STOCK</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h3 style="color:white; margin-bottom:20px;">CONTACTO DIRECTO</h3>
+        <a href="https://wa.me/584124115624" class="btn btn-primary">WHATSAPP OFICIAL</a>
+        <a href="mailto:manuelrojas.coach@gmail.com" class="btn btn-primary">EMAIL OFICIAL</a>
+        <br><br>
+        <p>&copy; 2026 CEO. MANUEL ROJAS | Guacara, Venezuela.</p>
+    </footer>
+
+    <script>
+        const frasesDeAcero = [
+            "El cuerpo humano es la máquina más perfecta. Mi trabajo es asegurar que sus engranajes funcionen con la máxima potencia.",
+            "La disciplina no es motivación, es el mantenimiento preventivo de tu éxito.",
+            "No adivines tu entrenamiento. Aplica la física, controla el torque y construye resultados inquebrantables.",
+            "Una mentalidad de acero no nace, se forja bajo presión, cálculo y constancia.",
+            "Tanto en la industria como en el gimnasio, el fallo ocurre por falta de técnica, no solo de fuerza."
+        ];
+
+        function cambiarFrase() {
+            const indiceAleatorio = Math.floor(Math.random() * frasesDeAcero.length);
+            document.getElementById('frase-dinamica').innerText = `"${frasesDeAcero[indiceAleatorio]}"`;
+        }
+
+        // Ejecutar al cargar la página
+        window.onload = cambiarFrase;
+    </script>
+</body>
+</html>
